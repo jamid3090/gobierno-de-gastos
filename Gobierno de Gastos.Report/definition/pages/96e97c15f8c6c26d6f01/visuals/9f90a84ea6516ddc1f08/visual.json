@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9f90a84ea6516ddc1f08",
   "position": {
-    "x": 224,
-    "y": 72,
-    "z": 0,
+    "x": 0,
+    "y": 64,
+    "z": 7000,
     "height": 120,
     "width": 256,
     "tabOrder": 0
@@ -925,7 +925,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI card 1'"
+                  "Value": "'KPI Total'"
                 }
               }
             },
@@ -985,5 +985,6 @@
         }
       ]
     }
-  }
+  },
+  "parentGroupName": "a40b98b267835f585ca8"
 }

@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8352c5db07eb06325df4",
   "position": {
-    "x": 32,
-    "y": 194,
-    "z": 12000,
+    "x": 24,
+    "y": 186,
+    "z": 4000,
     "height": 50,
     "width": 164,
     "tabOrder": 11000
@@ -249,7 +249,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter 1'"
+                  "Value": "'fltAnio'"
                 }
               }
             }
@@ -291,5 +291,6 @@
         }
       ]
     }
-  }
+  },
+  "parentGroupName": "36739cd21ddd505a705d"
 }
