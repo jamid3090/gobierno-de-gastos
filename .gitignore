@@ -1,2 +1,18 @@
+# Archivos locales generados por Power BI
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Archivos temporales
+*.tmp
+*.bak
+*.log
+
+# Archivos personales del sistema
+.DS_Store
+Thumbs.db
+
+# Configuración local de VS Code
+.vscode/
+
+# Archivos PBIX exportados
+*.pbix
