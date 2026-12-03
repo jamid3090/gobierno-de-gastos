@@ -1,0 +1,88 @@
+table D_Ceco
+	lineageTag: 3dd62100-1d36-442c-a51f-74b7f70cfe7d
+
+	column CodCeco
+		dataType: string
+		lineageTag: 6e1fbf8a-725d-4aa1-821d-cd605793e2cd
+		summarizeBy: none
+		sourceColumn: CodCeco
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripcion_Ceco
+		dataType: string
+		lineageTag: 012f44eb-3769-4682-8277-09a9ef6b210a
+		summarizeBy: none
+		sourceColumn: Descripcion_Ceco
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gobierno
+		dataType: string
+		lineageTag: 527acd22-4a90-4cc1-b948-e8a346532a25
+		summarizeBy: none
+		sourceColumn: Gobierno
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoGastoRTB
+		dataType: string
+		lineageTag: 7c720d87-cdd3-4319-9467-7f7f107aa64d
+		summarizeBy: none
+		sourceColumn: TipoGastoRTB
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidad_Nivel1
+		dataType: string
+		lineageTag: 7c542a73-7ea3-4670-862b-34dbcd72eafb
+		summarizeBy: none
+		sourceColumn: Unidad_Nivel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidad_Nivel2
+		dataType: string
+		lineageTag: 5348b81c-54d8-4d37-aa9e-cbeef3f7aed3
+		summarizeBy: none
+		sourceColumn: Unidad_Nivel2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidad_Nivel3
+		dataType: string
+		lineageTag: 87a67d8e-5984-4272-b8d8-57bd1e342e2f
+		summarizeBy: none
+		sourceColumn: Unidad_Nivel3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: ccf059b0-e1f9-49ee-9dc3-38a0497f8bfd
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Ceco = m
+		mode: import
+		queryGroup: Dimensiones
+		source = ```
+				let
+				  Origen = SharePoint.Files(pathSharepoint, [ApiVersion = 15]),
+				  Folder = Origen{[Name = "RTB_Maestro_Centro_Costo.xlsx", #"Folder Path" = Text.Combine({pathSharepoint, pathMaestras})]}[Content],
+				  #"Libro de Excel importado" = Excel.Workbook(Folder, true),
+				  #"Oficial_Sheet" = #"Libro de Excel importado"{[Item = "Oficial", Kind = "Sheet"]}[Data],
+				  #"Otras columnas quitadas" = Table.SelectColumns(
+				    #"Oficial_Sheet",							
+				    {"CodCeco", "Descripcion_Ceco", "Gobierno", "TipoGastoRTB", "Unidad_Nivel1", "Unidad_Nivel2", "Unidad_Nivel3", "Estado"}
+				  ),
+				  #"Filas filtradas" = Table.SelectRows(#"Otras columnas quitadas", each [CodCeco] <> null and [CodCeco] <> ""),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"CodCeco", type text}})
+				in
+				  #"Tipo cambiado"
+				```
+
+	annotation PBI_ResultType = Table
+

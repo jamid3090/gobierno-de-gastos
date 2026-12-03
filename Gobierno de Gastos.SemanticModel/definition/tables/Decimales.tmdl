@@ -1,0 +1,26 @@
+table Decimales
+	lineageTag: 34eb0c19-f083-4cf3-b07d-69a21d8647cc
+
+	measure 'Valor de Decimales' = SELECTEDVALUE('Decimales'[Decimales], 1)
+		formatString: 0
+		lineageTag: dc838487-8b68-43d1-b5f8-f0067eb91a03
+
+	column Decimales
+		formatString: 0
+		lineageTag: 5f5a0082-73cb-49c5-9909-becfdca86f53
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Decimales = calculated
+		mode: import
+		source = GENERATESERIES(0, 3, 1)
+
+	annotation PBI_Id = fdf22c16fae547be9614f42d374dd0e9
+

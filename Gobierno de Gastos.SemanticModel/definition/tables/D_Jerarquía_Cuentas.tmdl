@@ -1,0 +1,95 @@
+table D_Jerarquía_Cuentas
+	lineageTag: 6b6dfbae-5885-4e7f-a147-c3dec1567d14
+
+	column CodCuentaContable
+		dataType: string
+		lineageTag: 7af5ebb0-ef8a-459e-b4d4-1a9e9cbba700
+		summarizeBy: none
+		sourceColumn: CodCuentaContable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripcion_CtaContable
+		dataType: string
+		lineageTag: e2994e36-1b21-4e19-8480-b633a406fcc8
+		summarizeBy: none
+		sourceColumn: Descripcion_CtaContable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gestión_Negocio
+		dataType: string
+		lineageTag: 4106c01e-4d0f-4bad-b176-7925a7f04090
+		summarizeBy: none
+		sourceColumn: Gestión_Negocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clasificacion1
+		dataType: string
+		lineageTag: 22847917-1726-4655-8bd2-2ceea99f1090
+		summarizeBy: none
+		sourceColumn: Clasificacion1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clasificacion2
+		dataType: string
+		lineageTag: 7b51ead3-1e80-4dc0-a402-3930fa089751
+		summarizeBy: none
+		sourceColumn: Clasificacion2
+
+		annotation SummarizationSetBy = Automatic
+
+	column JER_PF0
+		dataType: string
+		lineageTag: 2b900b69-702a-4af5-87af-2f0439dd09b8
+		summarizeBy: none
+		sourceColumn: JER_PF0
+
+		annotation SummarizationSetBy = Automatic
+
+	column JER_PF1
+		dataType: string
+		lineageTag: 44a8f600-0fed-4547-abf5-aa9e1e96f1df
+		summarizeBy: none
+		sourceColumn: JER_PF1
+
+		annotation SummarizationSetBy = Automatic
+
+	column JER_PF2
+		dataType: string
+		lineageTag: bb901833-26fd-455a-9b3d-aa9523b1974d
+		summarizeBy: none
+		sourceColumn: JER_PF2
+
+		annotation SummarizationSetBy = Automatic
+
+	column JER_PF3
+		dataType: string
+		lineageTag: d53847cc-0af3-41c9-8489-ec714f67136d
+		summarizeBy: none
+		sourceColumn: JER_PF3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Jerarquía_Cuentas = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				  Origen = SharePoint.Files(pathSharepoint, [ApiVersion = 15]),
+				  Folder = Origen{[Name = "RTB_Maestro_Cuenta_Contable.xlsx", #"Folder Path" = Text.Combine({pathSharepoint, pathMaestras})]}[Content],
+				  #"Libro de Excel importado" = Excel.Workbook(Folder, true),
+				  #"Oficial_Sheet" = #"Libro de Excel importado"{[Item = "Oficial", Kind = "Sheet"]}[Data],
+				  #"Otras columnas quitadas" = Table.SelectColumns(
+				    #"Oficial_Sheet",
+				    {"CodCuentaContable", "Descripcion_CtaContable", "Gestión_Negocio", "Clasificacion1", "Clasificacion2", "JER_PF0", "JER_PF1", "JER_PF2", "JER_PF3"}
+				  ),
+				  #"Filas filtradas" = Table.SelectRows(#"Otras columnas quitadas", each [CodCuentaContable] <> null and [CodCuentaContable] <> ""),
+				  #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"CodCuentaContable", type text}})
+				in
+				  #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

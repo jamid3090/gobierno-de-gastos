@@ -1,0 +1,120 @@
+expression pathDataverse = "https://org40b9ca0f.api.crm.dynamics.com/api/data/v9.2" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f31c513a-edac-4b5c-af85-cf9eae921d61
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Text
+
+expression pathSharepoint = "https://credicorponline.sharepoint.com/sites/EquipoAplicacionesFinancieras/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f17157c1-5026-4009-8c71-f6d7caad6cb0
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Text
+
+expression pathMaestras = "Documentos compartidos/Equipo Aplicaciones Financieras/Automatizaciones/Web de Gastos/Dashboard_RTB/Maestros/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 473d1b85-4e5e-45fe-af31-8d732b40f250
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Text
+
+expression pathCI = "Documentos compartidos/Equipo Aplicaciones Financieras/Automatizaciones/Web de Gastos/Gastos SIGA/Consultas Iniciales" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 03d57d35-1311-4117-a1ec-21a95da3488d
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Text
+
+expression mesINI = 201901 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 749be127-a152-4a28-aa41-0ede5b86bdde
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Number
+
+expression mesFIN = 202612 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 6f54d4c7-9be2-45f8-8dbd-54545dd7f68e
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Number
+
+expression Parámetro = #"Archivo de ejemplo" meta [IsParameterQuery=true, BinaryIdentifier=#"Archivo de ejemplo", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 2b710721-1444-47cc-8d7b-9ec81bf14eba
+	queryGroup: 'Hechos\Transformar archivo de Consultas Iniciales\Consultas auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression CODMES_A_FECHA =
+		let
+		    Origen = (codmes as number) =>
+		let
+		    resultado = Date.FromText(Text.From(codmes) & "01")
+		in
+		    resultado
+		in
+		    Origen
+	lineageTag: 6b04e4b3-7923-48bb-ac3b-1725f91c4763
+	queryGroup: Funciones
+
+	annotation PBI_ResultType = Function
+
+expression FIN_ANIO =
+		let
+		    Origen = (fecha as date) =>
+		let
+		    resultado = #date(Date.Year(fecha), 12, 31)
+		in
+		    resultado
+		in
+		    Origen
+	lineageTag: 061707cd-ada6-4213-9a59-00579c6d219b
+	queryGroup: Funciones
+
+	annotation PBI_ResultType = Function
+
+expression 'Archivo de ejemplo' =
+		let
+		    Origen = SharePoint.Files(pathSharepoint, [ApiVersion = 15]),
+		    #"Filas filtradas" = Table.SelectRows(Origen, each Text.Contains([Folder Path], pathCI)),
+		    Navegación1 = #"Filas filtradas"{0}[Content]
+		in
+		    Navegación1
+	lineageTag: 3971cd91-5641-47c9-a6e2-99a3cbf2b808
+	queryGroup: 'Hechos\Transformar archivo de Consultas Iniciales\Consultas auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar archivo' =
+		let
+		    Origen = (Parámetro3 as binary) => let
+		        Origen = Excel.Workbook(Parámetro3, null, true),
+		        BD_Sheet = Origen{[Item="BD",Kind="Sheet"]}[Data],
+		        #"Encabezados promovidos" = Table.PromoteHeaders(BD_Sheet, [PromoteAllScalars=true]),
+		        #"Columnas quitadas" = Table.SelectColumns(#"Encabezados promovidos",{"CC", "Banca", "Cuenta Cont.", "Producto", "Grupo", "Centro de coste", "Centro de beneficio", "Producto_1", "Número de cuenta", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"}),
+		        #"Se ha anulado la dinamización de las columnas seleccionadas únicamente." = Table.Unpivot(#"Columnas quitadas", {"Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"}, "Mes", "Importe"),
+		        #"Filas filtradas" = Table.SelectRows(#"Se ha anulado la dinamización de las columnas seleccionadas únicamente.", each [Importe] <> 0 and [Importe] <> null),
+		        #"Filas filtradas1" = Table.SelectRows(#"Filas filtradas", each [CC] <> "" and [CC] <> null),
+		        #"Filas filtradas2" = Table.SelectRows(#"Filas filtradas1", each [Banca] <> "" and [Banca] <> null),
+		        #"Columna condicional agregada" = Table.AddColumn(#"Filas filtradas2", "Num Mes", each if [Mes] = "Enero" then 1 else if [Mes] = "Febrero" then 2 else if [Mes] = "Marzo" then 3 else if [Mes] = "Abril" then 4 else if [Mes] = "Mayo" then 5 else if [Mes] = "Junio" then 6 else if [Mes] = "Julio" then 7 else if [Mes] = "Agosto" then 8 else if [Mes] = "Septiembre" then 9 else if [Mes] = "Octubre" then 10 else if [Mes] = "Noviembre" then 11 else if [Mes] = "Diciembre" then 12 else 0)
+		    in
+		        #"Columna condicional agregada"
+		in
+		    Origen
+	lineageTag: fac49e2b-eb00-4065-97e8-0856b55e4002
+	queryGroup: 'Hechos\Transformar archivo de Consultas Iniciales\Consultas auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression 'Transformar archivo de ejemplo' =
+		let
+		    Origen = Excel.Workbook(Parámetro, true),
+		    BD_Sheet = Origen{[Item="BD",Kind="Sheet"]}[Data],
+		    #"Columnas quitadas" = Table.SelectColumns(BD_Sheet,{"CC", "Banca", "Cuenta Cont.", "Producto", "Grupo", "Centro de coste", "Centro de beneficio", "Producto1", "Número de cuenta", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"}),
+		    #"Se ha anulado la dinamización de las columnas seleccionadas únicamente." = Table.Unpivot(#"Columnas quitadas", {"Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"}, "Mes", "Importe"),
+		    #"Filas filtradas" = Table.SelectRows(#"Se ha anulado la dinamización de las columnas seleccionadas únicamente.", each [Importe] <> 0 and [Importe] <> null),
+		    #"Filas filtradas1" = Table.SelectRows(#"Filas filtradas", each [CC] <> "" and [CC] <> null),
+		    #"Filas filtradas2" = Table.SelectRows(#"Filas filtradas1", each [Banca] <> "" and [Banca] <> null),
+		    #"Columna condicional agregada" = Table.AddColumn(#"Filas filtradas2", "Num Mes", each if [Mes] = "Enero" then 1 else if [Mes] = "Febrero" then 2 else if [Mes] = "Marzo" then 3 else if [Mes] = "Abril" then 4 else if [Mes] = "Mayo" then 5 else if [Mes] = "Junio" then 6 else if [Mes] = "Julio" then 7 else if [Mes] = "Agosto" then 8 else if [Mes] = "Septiembre" then 9 else if [Mes] = "Octubre" then 10 else if [Mes] = "Noviembre" then 11 else if [Mes] = "Diciembre" then 12 else 0)
+		in
+		    #"Columna condicional agregada"
+	lineageTag: 2acd8bf1-0b4b-4c49-84bb-374c2e570c7b
+	queryGroup: 'Hechos\Transformar archivo de Consultas Iniciales'
+
+	annotation PBI_ResultType = Table
+

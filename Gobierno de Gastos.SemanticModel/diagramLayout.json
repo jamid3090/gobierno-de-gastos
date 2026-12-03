@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 487.20001220703125,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 323
+          },
+          "nodeIndex": "D_Ceco",
+          "nodeLineageTag": "3dd62100-1d36-442c-a51f-74b7f70cfe7d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 619,
+            "y": 0
+          },
+          "nodeIndex": "D_Escenario",
+          "nodeLineageTag": "e9691aa5-81a1-4ee9-a51c-d7c24ad7a61b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 605,
+            "y": 171
+          },
+          "nodeIndex": "D_Jerarquía_Cuentas",
+          "nodeLineageTag": "6b6dfbae-5885-4e7f-a147-c3dec1567d14",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "D_Tiempo",
+          "nodeLineageTag": "b12c7a7d-09f0-42fa-97ab-5ec89e503454",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1169,
+            "y": 124
+          },
+          "nodeIndex": "Escala",
+          "nodeLineageTag": "4b7bcde4-fecd-471f-a510-4635eadfeb2c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 900,
+            "y": 0
+          },
+          "nodeIndex": "F_BaseActivos_Asignables",
+          "nodeLineageTag": "48c577d3-0970-4f85-9017-5b718d795a63",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 889,
+            "y": 331
+          },
+          "nodeIndex": "F_BaseActivos_Horizontales",
+          "nodeLineageTag": "3a096384-6d82-46af-b9f0-df29c5f914f5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 329,
+            "y": 0
+          },
+          "nodeIndex": "F_Gastos",
+          "nodeLineageTag": "91309724-ff29-44d6-aa2c-2371a89b76ee",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1169,
+            "y": 431
+          },
+          "nodeIndex": "Temporalidad",
+          "nodeLineageTag": "9b1abf42-25d9-427c-9865-e73dc83bef00",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1172,
+            "y": 0
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "75763933-4db2-438f-a6c2-ae4227d17a8b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1169,
+            "y": 268
+          },
+          "nodeIndex": "Decimales",
+          "nodeLineageTag": "34eb0c19-f083-4cf3-b07d-69a21d8647cc",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 10
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

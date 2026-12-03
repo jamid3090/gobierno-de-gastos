@@ -1,0 +1,55 @@
+table F_BaseActivos_Horizontales
+	lineageTag: 3a096384-6d82-46af-b9f0-df29c5f914f5
+
+	column 'Centro Coste'
+		dataType: string
+		lineageTag: f9069b01-2379-415d-95a0-b06f58ef43cd
+		summarizeBy: none
+		sourceColumn: Centro Coste
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gestionados
+		dataType: double
+		lineageTag: 01e1998b-008c-4a52-b8f0-e0648b0d367c
+		summarizeBy: sum
+		sourceColumn: Gestionados
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cedidos
+		dataType: double
+		lineageTag: 1e1db2f6-5a63-4c86-b7b2-314ce5256831
+		summarizeBy: sum
+		sourceColumn: Cedidos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Asignados
+		dataType: double
+		lineageTag: b5aafa82-c1e4-441b-9b6a-fdd074736da2
+		summarizeBy: sum
+		sourceColumn: Asignados
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition F_BaseActivos_Horizontales = m
+		mode: import
+		queryGroup: Hechos
+		source =
+				let
+				  Origen = OData.Feed(pathDataverse, null, [Implementation = "2.0"]),
+				  Tabla = Origen{[Name = "cre53_f_baseactivos_horizontaleses", Signature = "table"]}[Data],
+				  #"Columnas seleccionadas" = Table.SelectColumns(Tabla, {"cre53_costcenterid","cre53_managedamount","cre53_transferredamount","cre53_assignedamount"}),
+				  #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas seleccionadas",{{"cre53_costcenterid", "Centro Coste"}, {"cre53_managedamount", "Gestionados"}, {"cre53_transferredamount", "Cedidos"}, {"cre53_assignedamount", "Asignados"}})
+				in
+				  #"Columnas con nombre cambiado"
+
+	annotation PBI_ResultType = Table
+

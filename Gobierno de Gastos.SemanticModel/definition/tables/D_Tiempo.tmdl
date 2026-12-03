@@ -1,0 +1,188 @@
+table D_Tiempo
+	lineageTag: b12c7a7d-09f0-42fa-97ab-5ec89e503454
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: e614f12d-d69e-4727-b61c-ef056ef704bd
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f5e30e1-cb0a-48b5-beac-b61951bd9b2e
+		summarizeBy: none
+		sourceColumn: Año
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Num Semestre'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1be9a551-0dbd-46f6-aeeb-6553fffc3754
+		summarizeBy: none
+		sourceColumn: Num Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		dataType: string
+		lineageTag: 9d4517b5-b918-4764-af8f-da33400a87be
+		summarizeBy: none
+		sourceColumn: Semestre
+		sortByColumn: 'Num Semestre'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cod Semestre'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c4565db-15e4-497d-9630-372da9f41996
+		summarizeBy: none
+		sourceColumn: Cod Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Semestre'
+		dataType: string
+		lineageTag: 6e87f4d4-84bf-4de3-8903-e3e7f91b473f
+		summarizeBy: none
+		sourceColumn: Año Semestre
+		sortByColumn: 'Cod Semestre'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Num Trimestre'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c156d41-a830-4160-8e88-3f936e1b827d
+		summarizeBy: none
+		sourceColumn: Num Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 9c7616b1-9928-4d0d-a6ed-837395590325
+		summarizeBy: none
+		sourceColumn: Trimestre
+		sortByColumn: 'Num Trimestre'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cod Trimestre'
+		dataType: int64
+		formatString: 0
+		lineageTag: bcfd9b4e-5cdd-477c-8e5a-f6177ebe4e7c
+		summarizeBy: none
+		sourceColumn: Cod Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Trimestre'
+		dataType: string
+		lineageTag: d2e39591-527d-48f4-b24b-a15680e2a218
+		summarizeBy: none
+		sourceColumn: Año Trimestre
+		sortByColumn: 'Cod Trimestre'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Num Mes'
+		dataType: int64
+		formatString: 0
+		lineageTag: aa19087d-c2a6-455c-a85d-bdd010bdaf35
+		summarizeBy: none
+		sourceColumn: Num Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 999d976d-d474-416a-be4f-e9634c9464f4
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: 'Num Mes'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cod Mes'
+		dataType: int64
+		formatString: 0
+		lineageTag: dc866845-fd2a-4346-a1e9-62c7e1d9b680
+		summarizeBy: none
+		sourceColumn: Cod Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Mes'
+		dataType: string
+		lineageTag: d5e343e5-81e7-4952-bf17-231a264627f8
+		summarizeBy: none
+		sourceColumn: Año Mes
+		sortByColumn: 'Cod Mes'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Año'
+		dataType: string
+		lineageTag: 1a394fc5-99d2-441e-a484-608f41a806c5
+		summarizeBy: none
+		sourceColumn: Mes Año
+		sortByColumn: 'Cod Mes'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Tiempo = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = Table.FromRecords({[#"Fecha Ini" = CODMES_A_FECHA(mesINI), #"Fecha Fin" = FIN_ANIO(CODMES_A_FECHA(mesFIN))]}),
+				    #"Personalizada agregada" = Table.AddColumn(Origen, "Fecha", each {Number.From([Fecha Ini])..Number.From([Fecha Fin])}),
+				    #"Se expandió Fechas" = Table.ExpandListColumn(#"Personalizada agregada", "Fecha"),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Se expandió Fechas",{{"Fecha", type date}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Fecha Ini", "Fecha Fin"}),
+				    #"Columna ANIO" = Table.AddColumn(#"Columnas quitadas", "Año", each Date.Year([Fecha])),
+				    #"Columna NUMSEMESTRE" = Table.AddColumn(#"Columna ANIO", "Num Semestre", each 30 + (if Date.Month([Fecha]) <= 6 then 1 else 2)),
+				    #"Columna SEMESTRE" = Table.AddColumn(#"Columna NUMSEMESTRE", "Semestre", each Text.Combine({"S", Number.ToText(if Date.Month([Fecha]) <= 6 then 1 else 2)})),
+				    #"Columna CODSEMESTRE" = Table.AddColumn(#"Columna SEMESTRE", "Cod Semestre", each [Año] * 10 + (if Date.Month([Fecha]) <= 6 then 1 else 2)),
+				    #"Columna ANIOSEMESTRE" = Table.AddColumn(#"Columna CODSEMESTRE", "Año Semestre", each Text.Combine({Number.ToText([Año]), [Semestre]}, " ")),
+				    #"Columna NUMTRIMESTRE" = Table.AddColumn(#"Columna ANIOSEMESTRE", "Num Trimestre", each 20 + Date.QuarterOfYear([Fecha])),
+				    #"Columna TRIMESTRE" = Table.AddColumn(#"Columna NUMTRIMESTRE", "Trimestre", each Text.Combine({"Q",Number.ToText(Date.QuarterOfYear([Fecha]))})),
+				    #"Columna CODTRIMESTRE" = Table.AddColumn(#"Columna TRIMESTRE", "Cod Trimestre", each [Año] * 10 + Date.QuarterOfYear([Fecha])),
+				    #"Columna ANIOTRIMESTRE" = Table.AddColumn(#"Columna CODTRIMESTRE", "Año Trimestre", each Text.Combine({Number.ToText([Año]), [Trimestre]}, " ")),
+				    #"Columna NUMMES" = Table.AddColumn(#"Columna ANIOTRIMESTRE", "Num Mes", each Date.Month([Fecha])),
+				    #"Columna MES" = Table.AddColumn(#"Columna NUMMES", "Mes", each Text.Start(Date.MonthName([Fecha], "es-PE"), 3)),
+				    #"Columna CODMES" = Table.AddColumn(#"Columna MES", "Cod Mes", each [Año] * 100 + [Num Mes]),
+				    #"Columna ANIOMES" = Table.AddColumn(#"Columna CODMES", "Año Mes", each Text.Combine({Number.ToText([Año]), [Mes]}, " ")),
+				    #"Columna MESANIO" = Table.AddColumn(#"Columna ANIOMES", "Mes Año", each Text.Combine({[Mes], Number.ToText([Año])}, " ")),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columna MESANIO",{{"Año", Int64.Type}, {"Num Semestre", Int64.Type}, {"Semestre", type text}, {"Cod Semestre", Int64.Type}, {"Año Semestre", type text}, {"Num Trimestre", Int64.Type}, {"Trimestre", type text}, {"Cod Trimestre", Int64.Type}, {"Año Trimestre", type text}, {"Num Mes", Int64.Type}, {"Mes", type text}, {"Cod Mes", Int64.Type}, {"Año Mes", type text}, {"Mes Año", type text}})
+				in
+				    #"Tipo cambiado1"
+
+	annotation PBI_ResultType = Table
+

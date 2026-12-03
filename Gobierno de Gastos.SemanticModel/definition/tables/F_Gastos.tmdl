@@ -1,0 +1,190 @@
+table F_Gastos
+	lineageTag: 91309724-ff29-44d6-aa2c-2371a89b76ee
+
+	column CC
+		dataType: string
+		lineageTag: 5e31d62e-76ae-4ed6-9ba9-fdb1d74f39b5
+		summarizeBy: none
+		sourceColumn: CC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banca
+		dataType: string
+		lineageTag: 8621753e-06bf-44f1-97ae-0a50ade388d1
+		summarizeBy: none
+		sourceColumn: Banca
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cuenta Cont.'
+		dataType: string
+		lineageTag: 894da2ea-3bec-48fd-90d0-7ead5e42149a
+		summarizeBy: none
+		sourceColumn: Cuenta Cont.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto
+		dataType: string
+		lineageTag: 4a8816b9-d970-4321-a5b0-7e51081d4a39
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: int64
+		formatString: 0
+		lineageTag: a8fb067b-d70d-40c2-9ae7-652b7cdd993f
+		summarizeBy: sum
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Centro de coste'
+		dataType: string
+		lineageTag: f6424d71-2a92-47e1-a893-2590fe7882b6
+		summarizeBy: none
+		sourceColumn: Centro de coste
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Centro de beneficio'
+		dataType: string
+		lineageTag: dd089eb1-8cb0-4c42-b17d-e59c5b85219d
+		summarizeBy: none
+		sourceColumn: Centro de beneficio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto_1
+		dataType: string
+		lineageTag: d5994af4-8bb7-40e2-b649-793e344d7101
+		summarizeBy: none
+		sourceColumn: Producto_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número de cuenta'
+		dataType: string
+		lineageTag: d68be3e1-a40a-4047-8374-815faadb3422
+		summarizeBy: none
+		sourceColumn: Número de cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Importe
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: 85b4aed1-2fbb-4d8a-ae4a-d46e3707fb7f
+		summarizeBy: sum
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	column Escenario
+		dataType: int64
+		formatString: 0
+		lineageTag: 89852aa6-fb36-4903-8edf-d4a9871f029c
+		summarizeBy: none
+		sourceColumn: Escenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f9f4ed80-66c6-4073-a749-ca3d7f799a79
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Grupo Nivel 1' =
+			
+			VAR gestion =
+			    RELATED ( 'D_Jerarquía_Cuentas'[Gestión_Negocio] )
+			VAR gobierno =
+			    RELATED ( D_Ceco[Gobierno] )
+			VAR clasificacion =
+			    RELATED ( 'D_Jerarquía_Cuentas'[Clasificacion1] )
+			VAR esRTBoUDF = gestion IN { "Run The Bank", "UdF" }
+			VAR resultado =
+			    SWITCH (
+			        TRUE (),
+			        gestion = "Run The Bank" && gobierno = "Tradicional", "Run The Bank",
+			        gestion = "UdF" && gobierno = "Tradicional" && clasificacion = "Consultorías", "Fondeo Especializado",
+			        gestion = "UdF" && gobierno = "Tradicional", "UdF",
+			        esRTBoUDF && gobierno = "Disrupción", "Disrupción",
+			        esRTBoUDF && gobierno = "Fondeo Especializado", "Fondeo Especializado",
+			        gestion = "Fondeo Especializado" && clasificacion = "COE Marketing"
+			            && gobierno = "Tradicional", "Fondeo Especializado",
+			        gestion = "Disrupción" || gobierno = "Disrupción", "Disrupción",
+			        gobierno = "Grandes Proyectos", "Grandes Proyectos",
+			        gestion
+			    )
+			RETURN
+			    resultado
+		lineageTag: a7f819a9-263a-4cb1-881a-65263eb88e64
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Nivel 2' =
+			
+			VAR pivot1 = F_Gastos[Grupo Nivel 1]
+			VAR clasificacion =
+			    RELATED ( 'D_Jerarquía_Cuentas'[Clasificacion1] )
+			VAR unidadN1 =
+			    RELATED ( D_Ceco[Unidad_Nivel1] )
+			VAR cumpleClasificacion = pivot1
+			    IN { "Run The Bank", "UdF", "No Considerar" } || clasificacion = "ILP"
+			        || ( pivot1 = "Fondeo Especializado" && unidadN1 <> "IA" )
+			VAR resultado =
+			    IF ( cumpleClasificacion, clasificacion, unidadN1 )
+			RETURN
+			    resultado
+		lineageTag: 3179d838-6f34-4e86-8364-765f45ecc6e2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition F_Gastos = m
+		mode: import
+		queryGroup: Hechos
+		source =
+				let
+				    Origen = SharePoint.Files(pathSharepoint, [ApiVersion = 15]),
+				    #"Filas filtradas" = Table.SelectRows(Origen, each Text.Contains([Folder Path], pathCI)),
+				    #"Invocar función personalizada1" = Table.AddColumn(#"Filas filtradas", "Transformar archivo", each #"Transformar archivo"([Content])),
+				    #"Otras columnas quitadas1" = Table.SelectColumns(#"Invocar función personalizada1", {"Name", "Transformar archivo"}),
+				    #"Columna de tabla expandida1" = Table.ExpandTableColumn(#"Otras columnas quitadas1", "Transformar archivo", Table.ColumnNames(#"Transformar archivo"(#"Archivo de ejemplo"))),
+				    #"Personalizada agregada" = Table.AddColumn(#"Columna de tabla expandida1", "Año", each Text.Select([Name], {"0".."9"}), type text),
+				    #"Personalizada agregada1" = Table.AddColumn(#"Personalizada agregada", "Escenario", each if Text.Contains([Name], "Real") then 0 else 3, Int64.Type),
+				    #"Personalizada agregada2" = Table.AddColumn(#"Personalizada agregada1", "Fecha", each Date.EndOfMonth(#date(Number.FromText([Año]),[Num Mes],1)), type date),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Personalizada agregada2",{"Name", "Mes", "Num Mes", "Año"}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas quitadas","1000/","",Replacer.ReplaceText,{"Centro de coste"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Valor reemplazado",{{"CC", type text}, {"Banca", type text}, {"Cuenta Cont.", type text}, {"Producto", type text}, {"Grupo", Int64.Type}, {"Centro de coste", type text}, {"Centro de beneficio", type text}, {"Producto_1", type text}, {"Número de cuenta", type text}, {"Importe", Currency.Type}, {"Escenario", Int64.Type}, {"Fecha", type date}}),
+				    #"Filas filtradas1" = Table.SelectRows(#"Tipo cambiado", each [Fecha] <= Date.EndOfMonth(Date.AddMonths(Date.From(DateTime.LocalNow()), -1)) or [Escenario] = 3),
+				    #"Filas ficticias" = Table.InsertRows(
+				    #"Filas filtradas1",
+				    Table.RowCount(#"Filas filtradas1"),
+				    {
+				        [CC="TEST1", Banca="Banca Test", #"Cuenta Cont."="4411PROYEC", Producto="Prod Test", Grupo=1, #"Centro de coste"="1111PR1", #"Centro de beneficio"="CB1", Producto_1="P1", #"Número de cuenta"="NC1", Importe=1, Escenario=0, Fecha=#date(2025,12,31)],
+				        [CC="TEST2", Banca="Banca Test", #"Cuenta Cont."="4411PROYEC", Producto="Prod Test", Grupo=1, #"Centro de coste"="1111PR2", #"Centro de beneficio"="CB2", Producto_1="P2", #"Número de cuenta"="NC2", Importe=1, Escenario=0, Fecha=#date(2025,12,31)],
+				        [CC="TEST3", Banca="Banca Test", #"Cuenta Cont."="4411PROYEC", Producto="Prod Test", Grupo=1, #"Centro de coste"="1111PR3", #"Centro de beneficio"="CB3", Producto_1="P3", #"Número de cuenta"="NC3", Importe=1, Escenario=0, Fecha=#date(2025,12,31)],
+				        [CC="TEST4", Banca="Banca Test", #"Cuenta Cont."="4411PROYEC", Producto="Prod Test", Grupo=1, #"Centro de coste"="1111PR4", #"Centro de beneficio"="CB4", Producto_1="P4", #"Número de cuenta"="NC4", Importe=1, Escenario=0, Fecha=#date(2025,12,31)],
+				        [CC="TEST5", Banca="Banca Test", #"Cuenta Cont."="4411PROYEC", Producto="Prod Test", Grupo=1, #"Centro de coste"="1111PR5", #"Centro de beneficio"="CB5", Producto_1="P5", #"Número de cuenta"="NC5", Importe=1, Escenario=0, Fecha=#date(2025,12,31)]
+				    })
+				in
+				    #"Filas ficticias"
+
+	annotation PBI_ResultType = Table
+

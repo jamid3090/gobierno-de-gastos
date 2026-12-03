@@ -1,0 +1,53 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Dimensiones
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Funciones
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Parámetros
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Hechos
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Hechos\Transformar archivo de Consultas Iniciales'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Hechos\Transformar archivo de Consultas Iniciales\Consultas auxiliares'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["D_Jerarquía_Cuentas","D_Ceco","D_Escenario","D_Tiempo","CODMES_A_FECHA","FIN_ANIO","pathDataverse","pathSharepoint","pathMaestras","pathCI","mesINI","mesFIN","Parámetro","Archivo de ejemplo","Transformar archivo","Transformar archivo de ejemplo","F_Gastos","F_BaseActivos_Asignables","F_BaseActivos_Horizontales","Medidas","Escala","Temporalidad"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table D_Jerarquía_Cuentas
+ref table D_Ceco
+ref table D_Escenario
+ref table D_Tiempo
+ref table F_Gastos
+ref table F_BaseActivos_Asignables
+ref table F_BaseActivos_Horizontales
+ref table Escala
+ref table Temporalidad
+ref table Medidas
+ref table Decimales
+
+ref cultureInfo es-ES
+

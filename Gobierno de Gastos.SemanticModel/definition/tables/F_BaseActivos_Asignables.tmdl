@@ -1,0 +1,202 @@
+table F_BaseActivos_Asignables
+	lineageTag: 48c577d3-0970-4f85-9017-5b718d795a63
+
+	column Fecdia
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: de2b0d98-4dbf-4121-b10c-62b73f9fce36
+		summarizeBy: none
+		sourceColumn: Fecdia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Flag Asignable'
+		dataType: int64
+		formatString: 0
+		lineageTag: e4f18b1b-098f-40f7-b037-9e78e1da4816
+		summarizeBy: sum
+		sourceColumn: Flag Asignable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Preper
+		dataType: int64
+		formatString: 0
+		lineageTag: 557ff4b0-87e0-44b3-ba1b-847b5dfef207
+		summarizeBy: sum
+		sourceColumn: Tipo_Preper
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código SIGA'
+		dataType: string
+		lineageTag: 1deb03fd-6d69-43ed-90f7-ad6bcda822f7
+		summarizeBy: none
+		sourceColumn: Código SIGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Matrícula
+		dataType: string
+		lineageTag: b017ff25-a71e-4287-a8a6-d073d1b80f75
+		summarizeBy: none
+		sourceColumn: Matrícula
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Unidad Organizativa'
+		dataType: string
+		lineageTag: 600d9893-9cb8-46a9-b7ce-a76be93758a0
+		summarizeBy: none
+		sourceColumn: Código Unidad Organizativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Centro Coste'
+		dataType: string
+		lineageTag: b66f454b-dd1b-48ac-90d8-f94034392bd0
+		summarizeBy: none
+		sourceColumn: Centro Coste
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código_Unidad_Organizativa _Squad  '
+		dataType: string
+		lineageTag: 5900dd63-9a30-46bf-8f8d-cc4c5e0c4dee
+		summarizeBy: none
+		sourceColumn: "Código_Unidad_Organizativa _Squad  "
+
+		annotation SummarizationSetBy = Automatic
+
+	column Squad
+		dataType: string
+		lineageTag: 137c3b24-eb73-45f6-995a-e1ed6c16d463
+		summarizeBy: none
+		sourceColumn: Squad
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Asignación Squad'
+		dataType: double
+		lineageTag: ef31652a-f4e8-48e0-8094-f174f5c46119
+		summarizeBy: sum
+		sourceColumn: % Asignación Squad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Centro Coste Squad'
+		dataType: string
+		lineageTag: fdc0ef3c-3c32-491f-9ead-ec40b32e0c4a
+		summarizeBy: none
+		sourceColumn: Centro Coste Squad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monto gasto'
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: 56afc8fe-5e73-4b08-8b72-2acd6910569e
+		summarizeBy: sum
+		sourceColumn: Monto gasto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	column 'Monto promedio calculado'
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: b99ab1b4-26a0-4acc-ba9d-fa945f853948
+		summarizeBy: sum
+		sourceColumn: Monto promedio calculado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	column Mto_Prom_Sin_Asignar
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: 9414b080-fe59-411e-bb38-587e155916dc
+		summarizeBy: sum
+		sourceColumn: Mto_Prom_Sin_Asignar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	column Mto_Prom_Asignado_Squad
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: 77db2be3-63fb-4bda-b3a4-e1c53255ba92
+		summarizeBy: sum
+		sourceColumn: Mto_Prom_Asignado_Squad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	column 'Monto gasto (base)'
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: c5919e6f-48fa-477c-9325-a9a4ea56a2ae
+		summarizeBy: sum
+		sourceColumn: Monto gasto (base)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	column 'Monto promedio calculado (base)'
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: 3b95c3ab-88f6-4c2e-869a-ca3be46e8ff2
+		summarizeBy: sum
+		sourceColumn: Monto promedio calculado (base)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	column Mto_Prom_Sin_Asignar(base)
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: 24bbf9c5-f6e1-4f3b-9984-e1ec4930e388
+		summarizeBy: sum
+		sourceColumn: Mto_Prom_Sin_Asignar(base)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	column 'Mto_Prom_Asignado_Squad (base)'
+		dataType: decimal
+		formatString: "S/"\ #,0.###############;-"S/"\ #,0.###############;"S/"\ #,0.###############
+		lineageTag: 0ecaf561-320b-4698-b087-9559896d1a65
+		summarizeBy: sum
+		sourceColumn: Mto_Prom_Asignado_Squad (base)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-PE"}
+
+	partition F_BaseActivos_Asignables = m
+		mode: import
+		queryGroup: Hechos
+		source =
+				let
+				  Origen = OData.Feed(pathDataverse, null, [Implementation = "2.0"]),
+				  Tabla = Origen{[Name = "cre53_f_baseactivos_asignableses", Signature = "table"]}[Data],
+				  #"Columnas seleccionadas" = Table.SelectColumns(Tabla,{"cre53_assignmentcode", "cre53_assignableflag", "cre53_preparationtype", "cre53_sigacode", "cre53_registrationnumber", "cre53_organizationalunitcode", "cre53_costcenter", "cre53_codigo_unidad_organizativa_squad", "cre53_squadname", "cre53_squadassignmentpercentage", "cre53_squadcostcenter", "cre53_expenseamount", "cre53_calculatedaverageamount", "cre53_mto_prom_sin_asignar", "cre53_mto_prom_asignado_squad", "cre53_expenseamount_base", "cre53_calculatedaverageamount_base", "cre53_mto_prom_sin_asignar_base", "cre53_mto_prom_asignado_squad_base"}),
+				  #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas seleccionadas",{{"cre53_assignmentcode", "Fecdia"}, {"cre53_assignableflag", "Flag Asignable"}, {"cre53_preparationtype", "Tipo_Preper"},{"cre53_sigacode", "Código SIGA"}, {"cre53_registrationnumber", "Matrícula"}, {"cre53_organizationalunitcode", "Código Unidad Organizativa"}, {"cre53_costcenter", "Centro Coste"}, {"cre53_codigo_unidad_organizativa_squad", "Código_Unidad_Organizativa _Squad  "}, {"cre53_squadname", "Squad"}, {"cre53_squadassignmentpercentage", "% Asignación Squad"}, {"cre53_squadcostcenter", "Centro Coste Squad"}, {"cre53_expenseamount", "Monto gasto"}, {"cre53_calculatedaverageamount", "Monto promedio calculado"}, {"cre53_mto_prom_sin_asignar", "Mto_Prom_Sin_Asignar"}, {"cre53_mto_prom_asignado_squad","Mto_Prom_Asignado_Squad"}, {"cre53_expenseamount_base", "Monto gasto (base)"}, {"cre53_calculatedaverageamount_base", "Monto promedio calculado (base)"}, {"cre53_mto_prom_sin_asignar_base", "Mto_Prom_Sin_Asignar(base)"}, {"cre53_mto_prom_asignado_squad_base", "Mto_Prom_Asignado_Squad (base)"}}),
+				  #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Fecdia", Int64.Type}, {"% Asignación Squad", Percentage.Type}, {"Monto gasto", Currency.Type}, {"Monto promedio calculado", Currency.Type}, {"Mto_Prom_Sin_Asignar", Currency.Type}, {"Mto_Prom_Asignado_Squad", Currency.Type}, {"Monto gasto (base)", Currency.Type}, {"Monto promedio calculado (base)", Currency.Type}, {"Mto_Prom_Sin_Asignar(base)", Currency.Type}, {"Mto_Prom_Asignado_Squad (base)", Currency.Type}}),
+				  #"Codmes a Fecha" = Table.TransformColumns(#"Tipo cambiado", {{"Fecdia", each Date.EndOfMonth(CODMES_A_FECHA(_)), type date}})
+				in
+				  #"Codmes a Fecha"
+
+	annotation PBI_ResultType = Table
+

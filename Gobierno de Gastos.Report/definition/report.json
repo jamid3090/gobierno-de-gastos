@@ -1,0 +1,131 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "BackplateTheme.json4285657471096993.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "BackplateTheme.json4285657471096993.json",
+          "path": "BackplateTheme.json4285657471096993.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "logo.png",
+          "path": "logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "logoCUBO_oficial8189389724533545.png",
+          "path": "logoCUBO_oficial8189389724533545.png",
+          "type": "Image"
+        },
+        {
+          "name": "resumen_active796494952318285.png",
+          "path": "resumen_active796494952318285.png",
+          "type": "Image"
+        },
+        {
+          "name": "resumen5466485139994873.png",
+          "path": "resumen5466485139994873.png",
+          "type": "Image"
+        },
+        {
+          "name": "rtbank026808692877689944.png",
+          "path": "rtbank026808692877689944.png",
+          "type": "Image"
+        },
+        {
+          "name": "rtbank6713289693704894.png",
+          "path": "rtbank6713289693704894.png",
+          "type": "Image"
+        },
+        {
+          "name": "rtbusiness1683644052717025.png",
+          "path": "rtbusiness1683644052717025.png",
+          "type": "Image"
+        },
+        {
+          "name": "rtbusiness8059590482985373.png",
+          "path": "rtbusiness8059590482985373.png",
+          "type": "Image"
+        },
+        {
+          "name": "title_banner8619676808242976.png",
+          "path": "title_banner8619676808242976.png",
+          "type": "Image"
+        },
+        {
+          "name": "transform7878173382094869.png",
+          "path": "transform7878173382094869.png",
+          "type": "Image"
+        },
+        {
+          "name": "transform8078593619063623.png",
+          "path": "transform8078593619063623.png",
+          "type": "Image"
+        },
+        {
+          "name": "wallpaper_bcp_gastos4482132528827245.png",
+          "path": "wallpaper_bcp_gastos4482132528827245.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

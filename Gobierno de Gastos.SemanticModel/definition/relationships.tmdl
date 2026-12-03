@@ -1,0 +1,16 @@
+relationship AutoDetected_43b13f28-1c33-49c3-9422-c4f5bd067c14
+	fromColumn: F_Gastos.Escenario
+	toColumn: D_Escenario.Escenario
+
+relationship 9aa276f7-51b3-41ac-460a-bd2779767f4f
+	fromColumn: F_Gastos.Fecha
+	toColumn: D_Tiempo.Fecha
+
+relationship b03c43e9-0d62-f245-1d0c-13411f53e1f7
+	fromColumn: F_Gastos.'Centro de coste'
+	toColumn: D_Ceco.CodCeco
+
+relationship 06b0567e-f67f-5c90-61e4-53ead87d5d66
+	fromColumn: F_Gastos.'Cuenta Cont.'
+	toColumn: D_Jerarquía_Cuentas.CodCuentaContable
+

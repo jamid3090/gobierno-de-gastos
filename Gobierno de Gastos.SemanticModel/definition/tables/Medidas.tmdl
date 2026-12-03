@@ -1,0 +1,283 @@
+table Medidas
+	lineageTag: 75763933-4db2-438f-a6c2-ae4227d17a8b
+
+	measure 'Cantidad Meses Real' =
+			
+			MONTH (
+			    CALCULATE (
+			        MAX ( F_Gastos[Fecha] ),
+			        D_Escenario[desEscenario] = "Real",
+			        REMOVEFILTERS ( D_Tiempo[Mes] )
+			    )
+			)
+		formatString: #,0
+		lineageTag: a4ef7c58-2038-4259-a232-7efcbf4dce47
+
+	measure 'Corte info' =
+			
+			VAR FechaInfo =
+			    CALCULATE (
+			        MAX ( F_Gastos[Fecha] ),
+			        D_Escenario[desEscenario] = "Real",
+			        REMOVEFILTERS ( D_Tiempo )
+			    )
+			VAR Resultado =
+			    FORMAT ( FechaInfo, "MMM YYYY", "es-PE" )
+			RETURN
+			    Resultado
+		lineageTag: 610b2de9-b464-4a4e-9dfa-96d8e6664a2e
+
+	measure 'formato Diferencia' = "+" & [formato Monto] & ";-" & [formato Monto]
+		lineageTag: 34d4dd83-5086-4f41-8018-ff3a1b3c463c
+
+	measure 'formato Monto' =
+			
+			VAR escalaElegida =
+			    SELECTEDVALUE ( Escala[desEscala], "Millones" )
+			VAR decimalesElegido = [Valor de Decimales]
+			VAR escala =
+			    SWITCH (
+			        escalaElegida,
+			        "Unidades", "#,##0.",
+			        "Miles", "#,##0,.",
+			        "Millones", "#,##0,,."
+			    )
+			VAR decimales =
+			    REPT ( "0", decimalesElegido )
+			VAR resultado = escala & decimales
+			RETURN
+			    resultado
+		lineageTag: 21543ed1-e27d-415d-8ab0-44d93b92e0cc
+
+	measure 'formato Variaciones' =
+			
+			"▲#,0.0 %;▼#,0.0 %;#,0.0 %"
+		lineageTag: 652e541e-4257-4904-b62e-a6a6924cadfc
+
+	measure Gasto =
+			
+			SUM ( F_Gastos[Importe] )
+		lineageTag: 73fd775a-ab95-491c-8e40-887894d47046
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real' =
+			
+			CALCULATE ( [Gasto], KEEPFILTERS ( D_Escenario[desEscenario] = "Real" ) )
+		lineageTag: 77752fb5-03df-406c-b6aa-05c0cfa59e7e
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real Anual' =
+			
+			VAR fecha =
+			    MAX ( D_Tiempo[Fecha] )
+			VAR fechaIni =
+			    DATE ( YEAR ( fecha ), 1, 1 )
+			VAR fechaFin =
+			    DATE ( YEAR ( fecha ), 12, 31 )
+			VAR anioCompleto =
+			    DATESBETWEEN ( D_Tiempo[Fecha], FechaIni, FechaFin )
+			VAR resultado =
+			    CALCULATE ( [Gasto Real], anioCompleto )
+			RETURN
+			    resultado
+		lineageTag: 0738245f-949f-4c0a-b827-a70d65178c09
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real YTD' =
+			
+			TOTALYTD ( [Gasto Real], D_Tiempo[Fecha] )
+		lineageTag: ce23920e-e511-4c9a-96e1-cee9b41e791d
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real YTD Anualizado' =
+			
+			VAR gastoRealYTD = [Gasto Real YTD]
+			VAR meses =
+			    MONTH (
+			        CALCULATE ( MAX ( F_Gastos[Fecha] ), D_Escenario[desEscenario] = "Real" )
+			    )
+			VAR resultado =
+			    DIVIDE ( gastoRealYTD, meses ) * 12
+			RETURN
+			    resultado
+		lineageTag: 63b1f94e-85b9-4921-b05d-dab66c7067ea
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real Temporalidad' =
+			
+			VAR temporalidad =
+			    SELECTEDVALUE ( Temporalidad[descVistaMes], "Mensual" )
+			VAR cantMeses = [Cantidad Meses Real]
+			VAR gastoMes = [Gasto Real]
+			VAR gastoYTD = [Gasto Real YTD]
+			VAR gastoAnual =
+			    IF ( cantMeses < 12, [Gasto Real YTD Anualizado], [Gasto Real Anual] )
+			VAR resultado =
+			    SWITCH ( temporalidad, "Mensual", gastoMes, "Acumulado", gastoYTD, gastoAnual )
+			RETURN
+			    resultado
+		lineageTag: 38339203-fde7-4956-870b-1936e3fbc1e7
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Titulo Gasto Real Temporalidad' =
+			
+			VAR temporalidad =
+			    SELECTEDVALUE ( Temporalidad[descVistaMes], "Mensual" )
+			VAR cantMeses = [Cantidad Meses Real]
+			VAR resultado =
+			    "Gasto Real "
+			        & IF ( temporalidad = "Anual" && cantMeses < 12, "Anualizado", temporalidad )
+			RETURN
+			    resultado
+		lineageTag: e8fa03cc-f9be-498e-be1a-6808d21ea372
+
+	measure 'Gasto PPTO' =
+			
+			CALCULATE ( [Gasto], KEEPFILTERS ( D_Escenario[desEscenario] = "Presupuesto" ) )
+		lineageTag: 7d92d363-c931-42a3-991e-8f4904b42cb1
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto PPTO YTD' =
+			
+			TOTALYTD ( [Gasto PPTO], D_Tiempo[Fecha] )
+		lineageTag: 4330b63c-5a6b-4cf5-bd24-14ae9f5d100e
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto PPTO Anual' =
+			
+			VAR fecha =
+			    MAX ( D_Tiempo[Fecha] )
+			VAR fechaIni =
+			    DATE ( YEAR ( fecha ), 1, 1 )
+			VAR fechaFin =
+			    DATE ( YEAR ( fecha ), 12, 31 )
+			VAR anioCompleto =
+			    DATESBETWEEN ( D_Tiempo[Fecha], FechaIni, FechaFin )
+			VAR resultado =
+			    CALCULATE ( [Gasto PPTO], anioCompleto )
+			RETURN
+			    resultado
+		lineageTag: a9c0d46d-7fa4-4373-8c13-36824c5597b2
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real PY' =
+			
+			CALCULATE ( [Gasto Real], DATEADD ( D_Tiempo[Fecha], -1, YEAR ) )
+		lineageTag: 0b180fba-c502-4cc7-ac32-275f9f83681e
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real PY YTD' =
+			
+			CALCULATE ( [Gasto Real YTD], DATEADD ( D_Tiempo[Fecha], -1, YEAR ) )
+		lineageTag: 3d0f652b-95ea-4e9a-8169-27bd41de1784
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real PY Anual' =
+			
+			CALCULATE ( [Gasto Real Anual], DATEADD ( D_Tiempo[Fecha], -1, YEAR ) )
+		lineageTag: 16e242e3-314f-48bc-937c-c08a5618d6ff
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto PPTO Temporalidad' =
+			
+			VAR temporalidad =
+			    SELECTEDVALUE ( Temporalidad[descVistaMes], "Mensual" )
+			VAR gastoMes = [Gasto PPTO]
+			VAR gastoYTD = [Gasto PPTO YTD]
+			VAR gastoAnual = [Gasto PPTO Anual]
+			VAR resultado =
+			    SWITCH ( temporalidad, "Mensual", gastoMes, "Acumulado", gastoYTD, gastoAnual )
+			RETURN
+			    resultado
+		lineageTag: c34fc1ab-9bd3-4453-b2c2-b044690794fb
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real PY Temporalidad' =
+			
+			VAR temporalidad =
+			    SELECTEDVALUE ( Temporalidad[descVistaMes], "Mensual" )
+			VAR gastoMes = [Gasto Real PY]
+			VAR gastoYTD = [Gasto Real PY YTD]
+			VAR gastoAnual = [Gasto Real PY Anual]
+			VAR resultado =
+			    SWITCH ( temporalidad, "Mensual", gastoMes, "Acumulado", gastoYTD, gastoAnual )
+			RETURN
+			    resultado
+		lineageTag: 1879923a-5fa5-4121-94fb-2230f4b39ad8
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'Variación Real vs PPTO Temporalidad' =
+			
+			VAR real = [Gasto Real Temporalidad]
+			VAR ppto = [Gasto PPTO Temporalidad]
+			VAR resultado = DIVIDE ( real - ppto, ppto )
+			RETURN
+			    resultado
+		lineageTag: 309b3b08-d9bb-44ea-a77e-68c313cd832d
+
+		formatStringDefinition = [formato Variaciones]
+
+	measure 'Variación Real vs PY Temporalidad' =
+			
+			VAR real = [Gasto Real Temporalidad]
+			VAR realPY = [Gasto Real PY Temporalidad]
+			VAR resultado = DIVIDE ( real - realPY, realPY )
+			RETURN
+			    resultado
+		lineageTag: dbf40003-0446-4858-b99d-0bc39fbe09f9
+
+		formatStringDefinition = [formato Variaciones]
+
+	measure 'Gasto Real vs PPTO Temporalidad' =
+			
+			[Gasto Real Temporalidad] - [Gasto PPTO Temporalidad]
+		lineageTag: e706c97b-24e6-4607-9500-9f175c86b319
+
+		formatStringDefinition = [formato Diferencia]
+
+	measure 'Gasto Real vs PY Temporalidad' =
+			
+			[Gasto Real Temporalidad] - [Gasto Real PY Temporalidad]
+		lineageTag: 9f1f9390-8f92-4ad8-806c-dae7049a3b81
+
+		formatStringDefinition = [formato Diferencia]
+
+	measure 'Gasto Temporalidad' =
+			
+			VAR escenario =
+			    SELECTEDVALUE ( D_Escenario[desEscenario], "Real" )
+			VAR resultado =
+			    IF ( escenario = "Real", [Gasto Real Temporalidad], [Gasto PPTO Temporalidad] )
+			RETURN
+			    resultado
+		lineageTag: 13e19d1b-28d8-44b5-8610-e63e7593bb4d
+
+		formatStringDefinition = [formato Monto]
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

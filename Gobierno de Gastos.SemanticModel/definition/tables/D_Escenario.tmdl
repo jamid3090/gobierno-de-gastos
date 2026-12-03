@@ -1,0 +1,32 @@
+table D_Escenario
+	lineageTag: e9691aa5-81a1-4ee9-a51c-d7c24ad7a61b
+
+	column Escenario
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c18fbb4-2d72-40fb-ae03-6d3a7ab80fee
+		summarizeBy: none
+		sourceColumn: Escenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column desEscenario
+		dataType: string
+		lineageTag: 05b01a5d-f5c0-4af2-ac97-d1b3ef4b5397
+		summarizeBy: none
+		sourceColumn: desEscenario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Escenario = m
+		mode: import
+		queryGroup: Dimensiones
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlDSUQpKTcxRitWJVjIGcgKKUotLC0pTi0vylWJjAQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Escenario = _t, desEscenario = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Escenario", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

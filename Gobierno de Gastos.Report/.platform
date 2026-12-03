@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Gobierno de Gastos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d769ae21-7005-45e3-9191-3c3908c4b10a"
+  }
+}
