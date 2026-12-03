@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d3b071ef1d0e888d5c27",
   "position": {
-    "x": 32,
-    "y": 252,
-    "z": 13000,
+    "x": 24,
+    "y": 244,
+    "z": 3000,
     "height": 50,
     "width": 164,
     "tabOrder": 12000
@@ -249,7 +249,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter 2'"
+                  "Value": "'fltMes'"
                 }
               }
             }
@@ -291,5 +291,6 @@
         }
       ]
     }
-  }
+  },
+  "parentGroupName": "36739cd21ddd505a705d"
 }

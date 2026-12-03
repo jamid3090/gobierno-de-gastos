@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1f4411210c858c198437",
   "position": {
-    "x": 1192,
-    "y": 8,
-    "z": 17000,
+    "x": 968,
+    "y": 0,
+    "z": 9500,
     "height": 56,
     "width": 80,
     "tabOrder": 16000
@@ -192,8 +192,22 @@
             }
           }
         }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fltDecimales'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "parentGroupName": "a40b98b267835f585ca8"
 }
