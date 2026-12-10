@@ -207,6 +207,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "Decimales",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   },
   "parentGroupName": "a40b98b267835f585ca8"

@@ -1,0 +1,53 @@
+table 'Selector Tipo Gasto'
+	lineageTag: eac31c25-3bdb-4abf-b269-70cbb12af18d
+
+	column 'Selector Tipo Gasto'
+		lineageTag: 78ac669f-97f5-448d-83e7-58473583bd9c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Selector Tipo Gasto Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Selector Tipo Gasto Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Tipo Gasto Campos'
+		isHidden
+		lineageTag: 8ffa830a-d1a2-4409-b388-8fcd339b0e18
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Selector Tipo Gasto Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selector Tipo Gasto Orden'
+		isHidden
+		formatString: 0
+		lineageTag: faf1b611-deba-4b85-a56e-1d78b2a9eb2e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Selector Tipo Gasto' = calculated
+		mode: import
+		source =
+				{
+				    ("Real", NAMEOF('Medidas'[Gasto Real Temporalidad]), 0),
+				    ("Ppto.", NAMEOF('Medidas'[Gasto PPTO Temporalidad]), 1),
+				    ("vs. Ppto.", NAMEOF('Medidas'[Gasto Real vs PPTO Temporalidad]), 2),
+				    ("Cumpl.", NAMEOF('Medidas'[Variación Real vs PPTO Temporalidad]), 3),
+				    ("Año Ant.", NAMEOF('Medidas'[Gasto Real PY Temporalidad]), 4),
+				    ("vs. AA", NAMEOF('Medidas'[Gasto Real vs PY Temporalidad]), 5),
+				    ("Var. YoY", NAMEOF('Medidas'[Variación Real vs PY Temporalidad]), 6)
+				}
+
+	annotation PBI_Id = 91884af539934747a289884f8cf6f514
+

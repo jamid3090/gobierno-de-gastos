@@ -10,10 +10,30 @@
     "tabOrder": 2000
   },
   "visual": {
-    "visualType": "donutChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Ceco"
+                    }
+                  },
+                  "Property": "Unidad_Nivel2"
+                }
+              },
+              "queryRef": "D_Ceco.Unidad_Nivel2",
+              "nativeQueryRef": "UdF",
+              "active": true,
+              "displayName": "UdF"
+            }
+          ]
+        },
+        "Series": {
           "projections": [
             {
               "field": {
@@ -27,8 +47,7 @@
                 }
               },
               "queryRef": "F_Gastos.Grupo Nivel 1",
-              "nativeQueryRef": "Grupo Nivel 1",
-              "active": true
+              "nativeQueryRef": "Grupo Nivel 1"
             }
           ]
         },
@@ -46,7 +65,8 @@
                 }
               },
               "queryRef": "Medidas.Gasto Real Temporalidad",
-              "nativeQueryRef": "Gasto Real Temporalidad"
+              "nativeQueryRef": "Gasto Real",
+              "displayName": "Gasto Real"
             }
           ]
         }
@@ -98,7 +118,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "showGradientLegend": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -122,31 +149,97 @@
                 }
               }
             },
-            "position": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'outside'"
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             },
-            "labelStyle": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category, data value, percent of total'"
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
-            "overflow": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "seriesOrderReversed": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "percentageLabelPrecision": {
+            "seriesOrderSorted": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "totals": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

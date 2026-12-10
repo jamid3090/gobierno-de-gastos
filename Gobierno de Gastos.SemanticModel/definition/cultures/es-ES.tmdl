@@ -384,6 +384,16 @@ cultureInfo es-ES
 			            "State": "Generated",
 			            "Weight": 0.99
 			          }
+			        },
+			        {
+			          "UdF": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -1078,6 +1088,16 @@ cultureInfo es-ES
 			        {
 			          "grupo nivel 2": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Run The Bank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -2710,6 +2730,16 @@ cultureInfo es-ES
 			          }
 			        },
 			        {
+			          "Gasto Real": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
 			          "Real": {
 			            "State": "Suggested",
 			            "Source": {
@@ -3389,7 +3419,7 @@ cultureInfo es-ES
 			          }
 			        },
 			        {
-			          "vs. Año Ant.": {
+			          "vs. AA": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3414,6 +3444,173 @@ cultureInfo es-ES
 			      "Terms": [
 			        {
 			          "_gasto real vs PY temporalidad FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.gasto_temporalidad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Gasto Temporalidad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gasto temporalidad": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__gasto_temporalidad_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Gasto Temporalidad FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_gasto temporalidad FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.gasto_real_total_temporalidad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Gasto Real Total Temporalidad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gasto real total temporalidad": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "gasto real aggregate temporalidad": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "gasto real overall temporalidad": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "medida.formato_porcentaje_simple": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "formato Porcentaje Simple"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "formato porcentaje simple": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.participacion_gasto_real_temporalidad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "Participacion Gasto Real Temporalidad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "participacion gasto real temporalidad": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "% Part.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__gasto_real_total_temporalidad_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Gasto Real Total Temporalidad FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_gasto real total temporalidad FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medida.entity__participacion_gasto_real_temporalidad_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas",
+			          "ConceptualProperty": "_Participacion Gasto Real Temporalidad FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_participacion gasto real temporalidad FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "D_jerarquía_cuenta.cuenta_contable": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "D_Jerarquía_Cuentas",
+			          "ConceptualProperty": "Cuenta Contable"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cuenta contable": {
 			            "State": "Generated"
 			          }
 			        }
@@ -3510,6 +3707,402 @@ cultureInfo es-ES
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "D_escenarios_have_F_gastos"
+			        }
+			      ]
+			    },
+			    "D_jerarquía_cuenta_has_cuenta_contable": {
+			      "Binding": {
+			        "ConceptualEntity": "D_Jerarquía_Cuentas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "D_jerarquía_cuenta": {
+			          "Target": {
+			            "Entity": "D_jerarquía_cuenta"
+			          }
+			        },
+			        "D_jerarquía_cuenta.cuenta_contable": {
+			          "Target": {
+			            "Entity": "D_jerarquía_cuenta.cuenta_contable"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "D_jerarquía_cuenta"
+			            },
+			            "Object": {
+			              "Role": "D_jerarquía_cuenta.cuenta_contable"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "D_jerarquía_cuentas_have_cuenta_contables"
+			        }
+			      ]
+			    },
+			    "temporalidad_has_medida_participacion_gasto_real_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "Temporalidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "temporalidad": {
+			          "Target": {
+			            "Entity": "temporalidad"
+			          }
+			        },
+			        "medida.participacion_gasto_real_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.participacion_gasto_real_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "temporalidad"
+			            },
+			            "Object": {
+			              "Role": "medida.participacion_gasto_real_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "temporalidads_have_participacion_gasto_real_temporalidad"
+			        }
+			      ]
+			    },
+			    "F_gasto_has_medida_participacion_gasto_real_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "F_Gastos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "F_gasto": {
+			          "Target": {
+			            "Entity": "F_gasto"
+			          }
+			        },
+			        "medida.participacion_gasto_real_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.participacion_gasto_real_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "F_gasto"
+			            },
+			            "Object": {
+			              "Role": "medida.participacion_gasto_real_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "F_gastos_have_participacion_gasto_real_temporalidad"
+			        }
+			      ]
+			    },
+			    "D_tiempo_has_medida_participacion_gasto_real_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "D_Tiempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "D_tiempo": {
+			          "Target": {
+			            "Entity": "D_tiempo"
+			          }
+			        },
+			        "medida.participacion_gasto_real_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.participacion_gasto_real_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "D_tiempo"
+			            },
+			            "Object": {
+			              "Role": "medida.participacion_gasto_real_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "D_tiempos_have_participacion_gasto_real_temporalidad"
+			        }
+			      ]
+			    },
+			    "decimale_has_medida_formato_porcentaje_simple": {
+			      "Binding": {
+			        "ConceptualEntity": "Decimales"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "decimale": {
+			          "Target": {
+			            "Entity": "decimale"
+			          }
+			        },
+			        "medida.formato_porcentaje_simple": {
+			          "Target": {
+			            "Entity": "medida.formato_porcentaje_simple"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "decimale"
+			            },
+			            "Object": {
+			              "Role": "medida.formato_porcentaje_simple"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "decimales_have_formato_porcentaje_simple"
+			        }
+			      ]
+			    },
+			    "temporalidad_has_medida_gasto_real_total_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "Temporalidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "temporalidad": {
+			          "Target": {
+			            "Entity": "temporalidad"
+			          }
+			        },
+			        "medida.gasto_real_total_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.gasto_real_total_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "temporalidad"
+			            },
+			            "Object": {
+			              "Role": "medida.gasto_real_total_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "temporalidads_have_gasto_real_total_temporalidad"
+			        }
+			      ]
+			    },
+			    "F_gasto_has_medida_gasto_real_total_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "F_Gastos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "F_gasto": {
+			          "Target": {
+			            "Entity": "F_gasto"
+			          }
+			        },
+			        "medida.gasto_real_total_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.gasto_real_total_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "F_gasto"
+			            },
+			            "Object": {
+			              "Role": "medida.gasto_real_total_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "F_gastos_have_gasto_real_total_temporalidad"
+			        }
+			      ]
+			    },
+			    "D_tiempo_has_medida_gasto_real_total_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "D_Tiempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "D_tiempo": {
+			          "Target": {
+			            "Entity": "D_tiempo"
+			          }
+			        },
+			        "medida.gasto_real_total_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.gasto_real_total_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "D_tiempo"
+			            },
+			            "Object": {
+			              "Role": "medida.gasto_real_total_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "D_tiempos_have_gasto_real_total_temporalidad"
+			        }
+			      ]
+			    },
+			    "temporalidad_has_medida_gasto_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "Temporalidad"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "temporalidad": {
+			          "Target": {
+			            "Entity": "temporalidad"
+			          }
+			        },
+			        "medida.gasto_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.gasto_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "temporalidad"
+			            },
+			            "Object": {
+			              "Role": "medida.gasto_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "temporalidads_have_gasto_temporalidad"
+			        }
+			      ]
+			    },
+			    "F_gasto_has_medida_gasto_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "F_Gastos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "F_gasto": {
+			          "Target": {
+			            "Entity": "F_gasto"
+			          }
+			        },
+			        "medida.gasto_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.gasto_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "F_gasto"
+			            },
+			            "Object": {
+			              "Role": "medida.gasto_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "F_gastos_have_gasto_temporalidad"
+			        }
+			      ]
+			    },
+			    "D_tiempo_has_medida_gasto_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "D_Tiempo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "D_tiempo": {
+			          "Target": {
+			            "Entity": "D_tiempo"
+			          }
+			        },
+			        "medida.gasto_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.gasto_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "D_tiempo"
+			            },
+			            "Object": {
+			              "Role": "medida.gasto_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "D_tiempos_have_gasto_temporalidad"
+			        }
+			      ]
+			    },
+			    "D_escenario_has_medida_gasto_temporalidad": {
+			      "Binding": {
+			        "ConceptualEntity": "D_Escenario"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "D_escenario": {
+			          "Target": {
+			            "Entity": "D_escenario"
+			          }
+			        },
+			        "medida.gasto_temporalidad": {
+			          "Target": {
+			            "Entity": "medida.gasto_temporalidad"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "D_escenario"
+			            },
+			            "Object": {
+			              "Role": "medida.gasto_temporalidad"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "D_escenarios_have_gasto_temporalidad"
 			        }
 			      ]
 			    },
