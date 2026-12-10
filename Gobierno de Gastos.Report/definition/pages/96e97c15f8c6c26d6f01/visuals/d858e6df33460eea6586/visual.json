@@ -93,6 +93,21 @@
                       "Entity": "Medidas"
                     }
                   },
+                  "Property": "Participacion Gasto Real Temporalidad"
+                }
+              },
+              "queryRef": "Medidas.Participacion Gasto Real Temporalidad",
+              "nativeQueryRef": "% Part.",
+              "displayName": "% Part."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
                   "Property": "Gasto PPTO Temporalidad"
                 }
               },
@@ -157,8 +172,8 @@
                 }
               },
               "queryRef": "Medidas.Gasto Real vs PY Temporalidad",
-              "nativeQueryRef": "vs. Año Ant.",
-              "displayName": "vs. Año Ant."
+              "nativeQueryRef": "vs. AA",
+              "displayName": "vs. AA"
             },
             {
               "field": {
@@ -628,7 +643,7 @@
             "defaultColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "70D"
+                  "Value": "60D"
                 }
               }
             },
@@ -738,7 +753,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -757,7 +772,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "3D"
                 }
               }
             }

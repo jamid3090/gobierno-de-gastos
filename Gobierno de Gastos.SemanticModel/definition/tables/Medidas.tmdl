@@ -224,7 +224,8 @@ table Medidas
 			
 			VAR real = [Gasto Real Temporalidad]
 			VAR ppto = [Gasto PPTO Temporalidad]
-			VAR resultado = DIVIDE ( real - ppto, ppto )
+			VAR resultado =
+			    DIVIDE ( real - ppto, ABS ( ppto ) )
 			RETURN
 			    resultado
 		lineageTag: 309b3b08-d9bb-44ea-a77e-68c313cd832d
@@ -235,7 +236,8 @@ table Medidas
 			
 			VAR real = [Gasto Real Temporalidad]
 			VAR realPY = [Gasto Real PY Temporalidad]
-			VAR resultado = DIVIDE ( real - realPY, realPY )
+			VAR resultado =
+			    DIVIDE ( real - realPY, ABS ( realPY ) )
 			RETURN
 			    resultado
 		lineageTag: dbf40003-0446-4858-b99d-0bc39fbe09f9
@@ -267,6 +269,30 @@ table Medidas
 		lineageTag: 13e19d1b-28d8-44b5-8610-e63e7593bb4d
 
 		formatStringDefinition = [formato Monto]
+
+	measure 'Gasto Real Total Temporalidad' =
+			
+			CALCULATE ( [Gasto Real Temporalidad], ALLSELECTED ( F_Gastos ) )
+		lineageTag: 5b9b1add-f45b-4b6b-9740-3cd063cf05b4
+
+		formatStringDefinition = [formato Monto]
+
+	measure 'formato Porcentaje Simple' =
+			
+			VAR decimalesElegido = [Valor de Decimales]
+			VAR decimales =
+			    REPT ( "0", decimalesElegido )
+			VAR resultado = "#,##0." & decimales & " %"
+			RETURN
+			    resultado
+		lineageTag: fb01c551-f624-49f9-a8a6-0ae94940aa7f
+
+	measure 'Participacion Gasto Real Temporalidad' =
+			
+			DIVIDE ( [Gasto Real Temporalidad], [Gasto Real Total Temporalidad] )
+		lineageTag: 8c648f57-c769-41e4-aea8-c59b97599bfe
+
+		formatStringDefinition = [formato Porcentaje Simple]
 
 	partition Medidas = m
 		mode: import

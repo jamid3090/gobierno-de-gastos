@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "96e97c15f8c6c26d6f01",
   "displayName": "1. Resumen",
-  "displayOption": "FitToPage",
+  "displayOption": "FitToWidth",
   "height": 720,
   "width": 1280,
   "visualInteractions": [

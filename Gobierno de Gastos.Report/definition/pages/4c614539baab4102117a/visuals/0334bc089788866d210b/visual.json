@@ -51,7 +51,7 @@
                 "name": {
                   "expr": {
                     "Literal": {
-                      "Value": "'resumen_active.png'"
+                      "Value": "'resumen.png'"
                     }
                   }
                 },
@@ -60,7 +60,7 @@
                     "ResourcePackageItem": {
                       "PackageName": "RegisteredResources",
                       "PackageType": 1,
-                      "ItemName": "resumen_active796494952318285.png"
+                      "ItemName": "resumen3463760373859268.png"
                     }
                   }
                 },
@@ -120,7 +120,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -243,7 +243,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -257,7 +257,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'p2'"
+                  "Value": "'96e97c15f8c6c26d6f01'"
                 }
               }
             }

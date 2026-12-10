@@ -196,6 +196,19 @@
             "id": "selection:selected"
           }
         }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "rowCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -246,6 +259,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "descVistaMes",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   },

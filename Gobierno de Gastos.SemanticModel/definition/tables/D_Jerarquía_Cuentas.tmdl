@@ -73,6 +73,14 @@ table D_Jerarquía_Cuentas
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Cuenta Contable'
+		dataType: string
+		lineageTag: 8698dd68-dd91-4e08-be46-463c8dbc706d
+		summarizeBy: none
+		sourceColumn: Cuenta Contable
+
+		annotation SummarizationSetBy = Automatic
+
 	partition D_Jerarquía_Cuentas = m
 		mode: import
 		queryGroup: Dimensiones
@@ -87,9 +95,10 @@ table D_Jerarquía_Cuentas
 				    {"CodCuentaContable", "Descripcion_CtaContable", "Gestión_Negocio", "Clasificacion1", "Clasificacion2", "JER_PF0", "JER_PF1", "JER_PF2", "JER_PF3"}
 				  ),
 				  #"Filas filtradas" = Table.SelectRows(#"Otras columnas quitadas", each [CodCuentaContable] <> null and [CodCuentaContable] <> ""),
-				  #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"CodCuentaContable", type text}})
+				  #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"CodCuentaContable", type text}}),
+				  #"Personalizado agregado" = Table.AddColumn(#"Tipo cambiado", "Cuenta Contable", each [CodCuentaContable] & " - " & [Descripcion_CtaContable], type text)
 				in
-				  #"Tipo cambiado"
+				  #"Personalizado agregado"
 
 	annotation PBI_ResultType = Table
 
